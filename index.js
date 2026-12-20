@@ -17,7 +17,7 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "16kb" }));
 app.set("json spaces", 2);
-app.use(morgan("combined"));
+app.use(morgan(":remote-addr :method :status :res[content-length] - :response-time ms"));
 
 const rateWindowMs = 15 * 60 * 1000;
 const rateLimit = 30;
