@@ -9,8 +9,8 @@ app.set("trust proxy", 1);
 app.use(cors({
   origin(origin, callback) {
     const allowed = (process.env.ALLOWED_ORIGINS || "").split(",").map((v) => v.trim()).filter(Boolean);
-    if (!origin || allowed.length === 0 || allowed.includes(origin)) return callback(null, true);
-    return callback(new Error("Origin not allowed"));
+    if (!origin || allowed.includes(origin)) return callback(null, true);
+    return callback(null, false);
   },
   methods: ["GET", "OPTIONS"],
   allowedHeaders: ["Accept", "Authorization", "Content-Type"],
@@ -126,4 +126,6 @@ app.use((err, _req, res, _next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (require.main === module) app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+module.exports = app;
